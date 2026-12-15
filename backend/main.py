@@ -77,11 +77,8 @@ def load_config_from_file() -> ConfigModel:
 
 def save_config_to_file(config: ConfigModel) -> None:
     """Save configuration to JSON file."""
-    try:
-        with open(CONFIG_FILE, "w") as f:
-            json.dump(config.model_dump(), f, indent=2)
-    except OSError:
-        pass  # Fail silently for now
+    with open(CONFIG_FILE, "w") as f:
+        f.write(config.model_dump_json(indent=2))
 
 
 def merge_configs(file_config: ConfigModel, env_settings: Settings) -> ConfigModel:
