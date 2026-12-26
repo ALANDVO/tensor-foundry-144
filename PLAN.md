@@ -25,13 +25,13 @@ Tests: `backend/tests/test_health.py`, `frontend/src/App.test.tsx`
 
 ### ponytail-config — Ponytail configuration system (modes, settings, persistence)
 
-Status: in_progress
+Status: done
 
 Acceptance:
-- Configuration file read/write
-- Mode switching (lite, standard, ultra, off)
-- Environment variable overrides
-- Settings persisted across sessions
+- Configuration file read/write ✅
+- Mode switching (lite, standard, ultra, off) ✅
+- Environment variable overrides ✅
+- Settings persisted across sessions ✅
 
 Implementation: `backend/main.py`
 
