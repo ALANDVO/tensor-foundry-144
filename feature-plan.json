@@ -32,12 +32,12 @@
     {
       "id": "ponytail-config",
       "title": "Ponytail configuration system (modes, settings, persistence)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
-        "Configuration file read/write",
-        "Mode switching (lite, standard, ultra, off)",
-        "Environment variable overrides",
-        "Settings persisted across sessions"
+        "Configuration file read/write \u2705",
+        "Mode switching (lite, standard, ultra, off) \u2705",
+        "Environment variable overrides \u2705",
+        "Settings persisted across sessions \u2705"
       ],
       "implementation": [
         "backend/main.py"
