@@ -49,15 +49,19 @@
     {
       "id": "hooks-system",
       "title": "Hooks system for AI agent integration",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "SessionStart hook injects context",
         "UserPromptSubmit hook tracks prompts",
         "PreToolUse/PostToolUse hooks for tool tracking",
         "Hook output format compatible with Claude Code, Copilot, etc."
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/main.py"
+      ],
+      "tests": [
+        "manual test of /api/hooks/session-start endpoint"
+      ]
     },
     {
       "id": "band-statusline",
