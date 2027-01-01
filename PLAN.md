@@ -39,13 +39,17 @@ Tests: `backend/tests/test_config.py`
 
 ### hooks-system — Hooks system for AI agent integration
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - SessionStart hook injects context
 - UserPromptSubmit hook tracks prompts
 - PreToolUse/PostToolUse hooks for tool tracking
 - Hook output format compatible with Claude Code, Copilot, etc.
+
+Implementation: `backend/main.py`
+
+Tests: `manual test of /api/hooks/session-start endpoint`
 
 ### band-statusline — Band statusline UI (compact/detailed modes)
 

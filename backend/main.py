@@ -182,7 +182,21 @@ async def get_instructions(mode: str):
     """
     if mode not in MODE_INSTRUCTIONS:
         return JSONResponse(status_code=404, content={"detail": f"Unknown mode: {mode}"})
+
     return {"mode": mode, "instructions": MODE_INSTRUCTIONS[mode]}
+@app.get("/api/hooks/session-start", response_model=dict)
+async def session_start_hook():
+    """SessionStart hook that injects context for a new AI agent session.
+    
+    Returns configuration and mode information that should be injected
+    at the start of a new session. This is compatible with Claude Code,
+    Copilot, and other AI agent hosts that use the Ponytail hook system.
+    """
+    return {
+        "config": config_store.model_dump(),
+        "mode": config_store.default_mode or "standard",
+        "instructions": MODE_INSTRUCTIONS.get(config_store.default_mode or "standard", ""),
+    }
 
 
 if __name__ == "__main__":
